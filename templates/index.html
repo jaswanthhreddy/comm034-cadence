@@ -1,0 +1,31 @@
+{% extends "shell.html" %}
+{% block content %}
+<section class="lead">
+<div><h1>Compare writing</h1>
+<p>Find recurring words, see how sentences begin and compare the pace of different texts.</p></div>
+<figure class="motif" aria-label="Example of the sentence length chart"><div id="motif"></div>
+<figcaption>Sentence length in a sample passage</figcaption></figure>
+</section>
+<form id="studio">
+<div id="drop">
+<svg width="56" height="52" viewBox="0 0 56 52" fill="none" aria-hidden="true"><rect x="4" y="7" width="32" height="39" rx="4" fill="#bfbaff" transform="rotate(-10 20 26)"/><path d="M16 7Q16 3 20 3H38L48 13V42Q48 46 44 46H20Q16 46 16 42Z" stroke="currentColor" fill="white" stroke-width="2"/><path d="M37 4V14H47M24 23H40M24 29H35" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="44" cy="39" r="11" fill="currentColor"/><path d="M44 34V44M39 39H49" stroke="white" stroke-width="2.4" stroke-linecap="round"/></svg>
+<h2>Drop your texts here</h2><p>Up to 20 UTF-8 .txt files, 4 MiB each</p>
+<input type="file" id="picker" multiple accept=".txt,text/plain" hidden>
+<div class="line"><button type="button" id="choose">Choose files</button>
+<button type="button" class="link" id="samples">Load samples</button></div>
+</div>
+<fieldset><legend>Choose measures</legend>
+<label><input type="checkbox" name="metric" value="words" checked>Frequent words<small>Top 50</small></label>
+<label><input type="checkbox" name="metric" value="openings" checked>Sentence openings<small>Top 30</small></label>
+<label><input type="checkbox" name="metric" value="length" checked>Sentence length<small>Mean, median, SD</small></label>
+<button id="analyse" type="submit">Analyse texts</button></fieldset>
+<div id="files" hidden></div>
+</form>
+<div class="strip"><strong id="status" role="status">No files selected</strong><span>Use public texts only. We store filenames privately. Ranked words and statistics can appear in the collection.</span></div>
+<section id="output" hidden>
+<div class="line spread"><h2>Comparison</h2><button id="publish" hidden>Publish to collection</button></div>
+<div class="line" id="notice" role="status"></div>
+<div class="scroll" id="grid"></div>
+<div id="focus"></div>
+</section>
+{% endblock %}

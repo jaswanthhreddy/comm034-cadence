@@ -1,0 +1,22 @@
+{% set report = true %}{% extends "shell.html" %}
+{% macro leaders(title,items) %}
+<section><h3>{{ title }}</h3>
+{% for term,n,files in items %}<div class="rank"><span>{{ term }}</span><meter min="0" max="{{ items[0][1] }}" value="{{ n }}" aria-label="{{ term }}"></meter><strong>{{ "{:,}".format(n) }}</strong><small>{{ files }} {{ 'text' if files == 1 else 'texts' }}</small></div>{% else %}<p>No rankings published yet.</p>{% endfor %}</section>
+{% endmacro %}
+{% block content %}
+<section class="lead"><div><h1>Collection</h1><p>Published texts count once, even when renamed. Each refresh adds new results.</p></div>
+<div class="stamp">{% if data.runs %}Last refreshed<br><b>{{ data.runs[0].at[:19]|replace('T',' ') }} UTC</b>{% else %}Waiting for the first run{% endif %}</div></section>
+<section class="totals">
+{% for key,title in [('files','Distinct texts'),('words','Words'),('sentences','Sentences'),('mean','Words per sentence'),('typical_file','Median file mean')] %}
+<div><small>{{ title }}</small><strong>{{ "{:,}".format(data[key]) if data[key] is not none else '—' }}</strong></div>{% endfor %}</section>
+<p class="note">The overall mean weights each sentence equally. The median uses one mean per text.</p>
+<section class="history"><h2>Refresh history</h2>
+<div class="scroll"><table><thead><tr><th>Time in UTC</th><th>Trigger</th><th>New texts</th><th>Total texts</th></tr></thead><tbody>
+{% for r in data.runs %}<tr><td>{{ r.at[:19]|replace('T',' ') }}</td><td>{{ r.via }}</td><td>{{ r.added }}</td><td>{{ r.total }}</td></tr>
+{% else %}<tr><td colspan="4">Analyse a new text and publish it to start the collection.</td></tr>{% endfor %}</tbody></table></div></section>
+<section class="duo">{{ leaders('Frequent words',data.words_list) }}{{ leaders('Sentence openings',data.openings) }}</section>
+<p class="note">These totals use the leading 50 words and 30 openings per text. Lower-ranked terms are absent.</p>
+<h2>Published texts</h2><p class="note">The 40 longest texts, identified by the first ten characters of their content digest.</p>
+<div class="scroll"><table><thead><tr><th>Text ID</th><th>Words</th><th>Sentences</th><th>Mean length</th><th>Standard deviation</th></tr></thead>
+<tbody>{% for row in data.documents %}<tr>{% for cell in row %}<td>{{ cell if cell is not none else '—' }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+{% endblock %}

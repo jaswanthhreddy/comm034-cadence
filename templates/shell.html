@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ 'Collection' if report else 'Compare texts' }} · Cadence</title>
+<link rel="stylesheet" href="/static/studio.css">
+<link rel="icon" href="/static/mark.svg">
+<script defer src="/static/studio.js"></script>
+</head>
+<body>
+<header><nav><a class="brand" href="/"><img src="/static/mark.svg" width="35" height="35" alt="">Cadence</a>
+<a href="/" {% if not report %}aria-current="page"{% endif %}>Compare</a>
+<a href="/collection" {% if report %}aria-current="page"{% endif %}>Collection</a></nav></header>
+<main>{% block content %}{% endblock %}</main>
+<footer>Cadence · English text analysis<span>COMM034</span></footer></body></html>
