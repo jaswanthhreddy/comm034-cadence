@@ -4,6 +4,10 @@ Cadence is a Flask application for comparing the vocabulary and sentence structu
 
 **Public demonstration.** Use invented or public texts and neutral filenames. The cache stores the original name, creation time, byte length, digest, word and sentence statistics, the leading terms and the trace. The application never persists the uploaded file itself. The collection exposes aggregate rankings, counts and shortened identifiers. Anyone with the same bytes can obtain the same analysis. The site is for coursework use and has no user accounts. Do not use it for confidential work.
 
+## What changes when the words stay the same?
+
+Select **Try the rhythm experiment** and then **Analyse texts**. The two Harbour files contain the same six sentences. The grouped version uses lengths 2, 2, 2, 10, 10, 10. The alternating version uses 2, 10, 2, 10, 2, 10. Both have a mean and median of 6 and a population standard deviation of 4. Their vocabulary and opening counts also agree. The average absolute difference between successive lengths rises from 1.6 to 8 words. This measures local variation in length, not literary quality. Compare any two files with sentence length enabled. The bars share a scale and use up to the first 72 sentences per file. Full-file statistics remain separate.
+
 ## Run a private local copy
 
 Install Python 3.12, or 3.13 for local development. From the repository root run the following commands in a clean virtual environment.

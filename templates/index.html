@@ -13,6 +13,7 @@
 <input type="file" id="picker" multiple accept=".txt,text/plain" hidden>
 <div class="line"><button type="button" id="choose">Choose files</button>
 <button type="button" class="link" id="samples">Load samples</button></div>
+<button type="button" class="link" id="pair">Try the rhythm experiment →</button>
 </div>
 <fieldset><legend>Choose measures</legend>
 <label><input type="checkbox" name="metric" value="words" checked>Frequent words<small>Top 50</small></label>
@@ -26,6 +27,7 @@
 <div class="line spread"><h2>Comparison</h2><button id="publish" hidden>Publish to collection</button></div>
 <div class="line" id="notice" role="status"></div>
 <div class="scroll" id="grid"></div>
+<div id="rhythm" hidden></div>
 <div id="focus"></div>
 </section>
 {% endblock %}

@@ -12,13 +12,40 @@ const samples = [
  ["Market hours", "Rain. A bell. The market opened. The market traders brought baskets of pears to the square. A little later the children came with pennies and paper bags. The bell rang again. Rain returned. We ran home under a newspaper."]
 ];
 
-function wave(lengths) {
+// Same six sentences, in two orders. Each long sentence has ten words.
+const harbour = [
+  "Fog settled.", "Bells sounded.", "Waves rose.",
+  "The last ferry crossed the bay before the daylight faded.",
+  "A keeper watched the signal from the far harbour wall.",
+  "Three small boats returned together as the storm moved east."
+];
+
+function rhythm(results) {
+  const panel=$("rhythm"), rows=results.filter(r=>r.trace?.length>1);
+  panel.replaceChildren();
+  panel.hidden=rows.length<2;
+  if(panel.hidden)return;
+  const peak=Math.max(...rows.map(r=>Math.max(...r.trace)));
+  panel.append(node("h3","How much does the pace change?"),
+    node("p","Each bar is one sentence. Both axes use the same scale across texts. The number is the average absolute change in word count between neighbours, over the first 72 sentences at most.","note"));
+  for(const r of rows){
+    const line=node("div",undefined,"rhythmRow");
+    const a=r.trace;
+    const change=a.slice(1).reduce((sum,n,i)=>sum+Math.abs(n-a[i]),0)/(a.length-1);
+    const chart=wave(a,peak);
+    chart.setAttribute("viewBox","0 0 "+(Math.max(20,...rows.map(x=>x.trace.length))*12)+" 108");
+    chart.setAttribute("preserveAspectRatio","xMinYMid meet");
+    line.append(node("strong",r.filename),chart,node("b",fmt(change)+" words"));
+    panel.append(line);
+  }
+}
+
+function wave(lengths,high=Math.max(...lengths,1)) {
   const svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
   svg.setAttribute("viewBox","0 0 "+(lengths.length*12)+" 108");
   svg.setAttribute("class","wave");
   svg.setAttribute("role","img");
   svg.setAttribute("aria-label","Words per sentence in order, "+lengths.join(", "));
-  const high = Math.max(...lengths,1);
   lengths.forEach((n,i)=>{
     const bar=document.createElementNS(svg.namespaceURI,"rect"), h=n/high*100;
     for (const [k,v] of Object.entries({x:12*i+2,y:(108-h)/2,height:h,width:8,rx:4})) bar.setAttribute(k,v);
@@ -88,6 +115,7 @@ function show(results,options) {
     for(const k of ["words","openings"])if(r[k])row.insertCell().textContent=r[k][0]?.[0]||"—";
     if($("focus").hidden)selectRow(row,r);
   }
+  rhythm(results);
   const ticket=results.find(r=>r.receipt);
   const pub=$("publish");
   pub.hidden=!ticket;pub.disabled=false;
@@ -122,6 +150,13 @@ if($("studio")){
   $("choose").onclick=()=>$("picker").click();
   $("picker").onchange=e=>{load(e.target.files);e.target.value="";};
   $("samples").onclick=()=>load(samples.map(([name,body])=>new File([body],name+".txt",{type:"text/plain"})));
+  $("pair").onclick=()=>{
+    const orders=[[0,1,2,3,4,5],[0,3,1,4,2,5]];
+    document.querySelector('input[value="length"]').checked=true;
+    load(orders.map((order,i)=>new File([order.map(n=>harbour[n]).join(" ")],
+      i?"Harbour alternating.txt":"Harbour grouped.txt",{type:"text/plain"})));
+    $("status").textContent="Same six sentences, two orders. Select Analyse texts.";
+  };
   const zone=$("drop");
   zone.ondragover=e=>{e.preventDefault();zone.classList.add("over");};
   zone.ondragleave=()=>zone.classList.remove("over");
