@@ -89,7 +89,7 @@ def report(store):
         cursor = db.execute(sql("overview"))
         results = dict(zip([col[0] for col in cursor.description], cursor.fetchone()))
         for kind in ("words", "openings"):
-            results[kind] = db.execute(sql("rankings"), [kind]).fetchall()
+            results['words_list' if kind == 'words' else kind] = db.execute(sql("rankings"), [kind]).fetchall()
         results["documents"] = db.execute(sql("distribution")).fetchall()
         results["runs"] = meta["runs"]
         results["batches"] = len(meta["parts"])

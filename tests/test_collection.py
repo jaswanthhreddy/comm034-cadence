@@ -22,7 +22,8 @@ class Collection(unittest.TestCase):
         self.assertEqual(publish(self.store)["added"], 0)
         r = report(self.store)
         self.assertEqual((r["files"], r["mean"], r["typical_file"]), (2, 2, 2.5))
-        self.assertEqual(r["words"][0], ("red", 4, 2))
+        self.assertEqual(r["words"], 6)
+        self.assertEqual(r["words_list"][0], ("red", 4, 2))
         self.assertEqual(r["batches"], 2)
         self.assertNotIn("private.txt", str(r))
 
