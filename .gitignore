@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.env*
+.venv/
+.scratch/
+.terraform/
+*.tfstate*
+*.tfplan
+tfplan
+*.tfvars
+*.zip
+*.log
+*.mp4
+.azure/
+.coverage
