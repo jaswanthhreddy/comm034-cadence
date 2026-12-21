@@ -1,5 +1,7 @@
 # Cadence
 
+[Watch the walkthrough (4 min 43 s)](https://github.com/jaswanthhreddy/comm034-cadence/releases/tag/v1.0) · English captions available
+
 Cadence is a Flask application for comparing the vocabulary and sentence structure of English texts. Use the three included passages or choose up to twenty UTF-8 text files, each at most 4 MiB. Select any combination of frequency, openings and sentence length. Select a filename in the comparison to view its rankings and the first 72 sentence lengths in order.
 
 **Public demonstration.** Use invented or public texts and neutral filenames. The cache stores the original name, creation time, byte length, digest, word and sentence statistics, the leading terms and the trace. The application never persists the uploaded file itself. The collection exposes aggregate rankings, counts and shortened identifiers. Anyone with the same bytes can obtain the same analysis. The site is for coursework use and has no user accounts. Do not use it for confidential work.
